@@ -13,7 +13,6 @@ export type ConfigItem = {
   category: Category;
   price: number;
   image: string;
-  composedImage?: string;
   mood: string;
   description?: string;
   placement?: Placement;

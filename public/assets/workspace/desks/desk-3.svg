@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270">
+  <defs><linearGradient id="walnut" x1="0" x2="1"><stop stop-color="#2b150c"/><stop offset=".38" stop-color="#7b4525"/><stop offset=".72" stop-color="#b16b38"/><stop offset="1" stop-color="#3a1d10"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="20" stdDeviation="16" flood-opacity=".38"/></filter></defs>
+  <g filter="url(#s)"><rect x="20" y="70" width="780" height="58" rx="18" fill="url(#walnut)"/><rect x="52" y="128" width="122" height="118" rx="6" fill="#2d180f"/><rect x="646" y="128" width="122" height="118" rx="6" fill="#2d180f"/><rect x="198" y="128" width="424" height="46" fill="#3a2114" opacity=".78"/><g stroke="#f4c978" stroke-opacity=".16"><path d="M70 92h680M110 112h610"/></g></g>
+</svg>

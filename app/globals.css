@@ -328,13 +328,12 @@ a:focus-visible {
   background: #18130e;
 }
 
-.scene-image-layer {
+.scene-image {
   position: absolute;
   inset: 0;
   z-index: 1;
-}
-
-.scene-image {
+  height: 100%;
+  width: 100%;
   object-fit: cover;
   object-position: center;
 }
@@ -402,6 +401,14 @@ a:focus-visible {
 .asset-layer {
   position: absolute;
   transform-origin: center bottom;
+}
+
+.asset-layer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
 }
 
 .visual-asset {

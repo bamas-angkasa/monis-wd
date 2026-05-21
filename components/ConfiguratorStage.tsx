@@ -1,8 +1,9 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
+
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Sparkles } from "lucide-react";
-import Image from "next/image";
 import {
   accessoryOptions,
   chairOptions,
@@ -27,8 +28,6 @@ export function ConfiguratorStage() {
   const chair = chairOptions.find((item) => item.id === selectedChairId) ?? chairOptions[0];
   const monitor = monitorOptions.find((item) => item.id === selectedMonitorId) ?? monitorOptions[0];
   const accessories = accessoryOptions.filter((item) => selectedAccessories.includes(item.id));
-  const sceneImage = room.composedImage ?? room.image;
-  const sceneAlt = `${room.name} configured workspace preview`;
 
   const motionProps = reduceMotion
     ? {}
@@ -50,21 +49,75 @@ export function ConfiguratorStage() {
       </div>
 
       <div className="room-scene">
+        <img src={room.image} alt={`${room.name} empty room`} className="scene-image" draggable={false} />
+
         <AnimatePresence mode="popLayout">
           <motion.div
-            key={`${room.id}-${desk.id}-${chair.id}-${monitor.id}-${selectedAccessories.join("-")}`}
-            className="scene-image-layer"
+            key={desk.id}
+            className="asset-layer"
+            style={{
+              left: desk.placement?.x,
+              top: desk.placement?.y,
+              width: desk.placement?.width,
+              zIndex: desk.placement?.zIndex
+            }}
             {...motionProps}
           >
-            <Image
-              src={sceneImage}
-              alt={sceneAlt}
-              fill
-              priority
-              sizes="(min-width: 1024px) 760px, 100vw"
-              className="scene-image"
-            />
+            <img src={desk.image} alt={desk.name} draggable={false} />
           </motion.div>
+        </AnimatePresence>
+
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={chair.id}
+            className="asset-layer"
+            style={{
+              left: chair.placement?.x,
+              top: chair.placement?.y,
+              width: chair.placement?.width,
+              zIndex: chair.placement?.zIndex
+            }}
+            {...motionProps}
+          >
+            <img src={chair.image} alt={chair.name} draggable={false} />
+          </motion.div>
+        </AnimatePresence>
+
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={monitor.id}
+            className="asset-layer"
+            style={{
+              left: monitor.placement?.x,
+              top: monitor.placement?.y,
+              width: monitor.placement?.width,
+              zIndex: monitor.placement?.zIndex
+            }}
+            {...motionProps}
+          >
+            <img src={monitor.image} alt={monitor.name} draggable={false} />
+          </motion.div>
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {accessories.map((item, index) => (
+            <motion.div
+              key={item.id}
+              className="asset-layer"
+              style={{
+                left: item.placement?.x,
+                top: item.placement?.y,
+                width: item.placement?.width,
+                zIndex: item.placement?.zIndex
+              }}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.86, y: 8 }}
+              animate={reduceMotion ? {} : { opacity: 1, scale: 1, y: 0 }}
+              exit={reduceMotion ? {} : { opacity: 0, scale: 0.86, y: -6 }}
+              transition={{ delay: reduceMotion ? 0 : index * 0.035, duration: 0.24 }}
+            >
+              <img src={item.image} alt={item.name} draggable={false} />
+            </motion.div>
+          ))}
         </AnimatePresence>
 
         <div className="scene-selection-chip">
